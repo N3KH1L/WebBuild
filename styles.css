@@ -1,0 +1,636 @@
+/* CSS Variables (matching the React version) */
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(0, 0%, 15%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(0, 0%, 15%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(0, 0%, 15%);
+  --primary: hsl(212, 100%, 50%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(0, 0%, 96.1%);
+  --secondary-foreground: hsl(0, 0%, 15%);
+  --muted: hsl(0, 0%, 96.1%);
+  --muted-foreground: hsl(0, 0%, 45.1%);
+  --accent: hsl(0, 0%, 96.1%);
+  --accent-foreground: hsl(0, 0%, 15%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(0, 0%, 89.8%);
+  --input: hsl(0, 0%, 96.1%);
+  --ring: hsl(212, 100%, 50%);
+  --chart-1: hsl(212, 100%, 50%);
+  --chart-2: hsl(173, 58%, 39%);
+  --chart-3: hsl(197, 37%, 24%);
+  --chart-4: hsl(43, 74%, 66%);
+  --chart-5: hsl(27, 87%, 67%);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --radius: 0.75rem;
+  --ios-blue: hsl(212, 100%, 50%);
+  --ios-green: hsl(142, 71%, 45%);
+  --ios-gray: hsl(0, 0%, 55%);
+  --ios-gray-2: hsl(0, 0%, 78%);
+  --ios-gray-3: hsl(0, 0%, 95%);
+  --ios-text: hsl(0, 0%, 24%);
+}
+
+.dark {
+  --background: hsl(0, 0%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --card: hsl(0, 0%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --popover: hsl(0, 0%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --primary: hsl(212, 100%, 50%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(0, 0%, 14.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --muted: hsl(0, 0%, 14.9%);
+  --muted-foreground: hsl(0, 0%, 63.9%);
+  --accent: hsl(0, 0%, 14.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --border: hsl(0, 0%, 14.9%);
+  --input: hsl(0, 0%, 14.9%);
+  --ring: hsl(212, 100%, 50%);
+  --chart-1: hsl(212, 100%, 50%);
+  --chart-2: hsl(173, 58%, 39%);
+  --chart-3: hsl(197, 37%, 24%);
+  --chart-4: hsl(43, 74%, 66%);
+  --chart-5: hsl(27, 87%, 67%);
+}
+
+/* Reset and Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background);
+  color: var(--foreground);
+  line-height: 1.5;
+}
+
+/* Utility Classes (Tailwind-style) */
+.min-h-screen { min-height: 100vh; }
+.bg-white { background-color: white; }
+.bg-gray-100 { background-color: hsl(0, 0%, 96.1%); }
+.bg-gray-200 { background-color: hsl(0, 0%, 89.8%); }
+.bg-gray-50 { background-color: hsl(0, 0%, 98%); }
+.bg-blue-50 { background-color: hsl(212, 100%, 98%); }
+.bg-blue-100 { background-color: hsl(212, 100%, 95%); }
+.bg-blue-500 { background-color: hsl(212, 100%, 50%); }
+.bg-blue-600 { background-color: hsl(212, 100%, 45%); }
+.bg-green-50 { background-color: hsl(142, 71%, 98%); }
+.bg-green-100 { background-color: hsl(142, 71%, 95%); }
+.bg-green-500 { background-color: hsl(142, 71%, 45%); }
+.bg-green-600 { background-color: hsl(142, 71%, 40%); }
+.bg-red-100 { background-color: hsl(0, 84%, 95%); }
+.bg-yellow-50 { background-color: hsl(43, 74%, 98%); }
+.bg-orange-50 { background-color: hsl(27, 87%, 98%); }
+
+.text-black { color: black; }
+.text-white { color: white; }
+.text-gray-500 { color: hsl(0, 0%, 55%); }
+.text-gray-600 { color: hsl(0, 0%, 45%); }
+.text-gray-700 { color: hsl(0, 0%, 35%); }
+.text-gray-900 { color: hsl(0, 0%, 15%); }
+.text-blue-500 { color: hsl(212, 100%, 50%); }
+.text-blue-600 { color: hsl(212, 100%, 40%); }
+.text-blue-900 { color: hsl(212, 100%, 20%); }
+.text-green-500 { color: hsl(142, 71%, 45%); }
+.text-green-600 { color: hsl(142, 71%, 40%); }
+.text-green-900 { color: hsl(142, 71%, 20%); }
+.text-red-600 { color: hsl(0, 84%, 40%); }
+.text-orange-500 { color: hsl(27, 87%, 45%); }
+.text-yellow-700 { color: hsl(43, 74%, 30%); }
+.text-yellow-800 { color: hsl(43, 74%, 25%); }
+
+.border { border: 1px solid hsl(0, 0%, 89.8%); }
+.border-gray-200 { border-color: hsl(0, 0%, 89.8%); }
+.border-gray-300 { border-color: hsl(0, 0%, 83%); }
+.border-blue-200 { border-color: hsl(212, 100%, 85%); }
+.border-green-200 { border-color: hsl(142, 71%, 85%); }
+.border-yellow-200 { border-color: hsl(43, 74%, 85%); }
+.border-b { border-bottom: 1px solid hsl(0, 0%, 89.8%); }
+.border-t { border-top: 1px solid hsl(0, 0%, 89.8%); }
+
+.rounded { border-radius: 0.375rem; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-full { border-radius: 9999px; }
+
+.shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+
+.mx-auto { margin-left: auto; margin-right: auto; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-8 { margin-bottom: 2rem; }
+.mb-12 { margin-bottom: 3rem; }
+.mb-16 { margin-bottom: 4rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-6 { margin-top: 1.5rem; }
+.mt-12 { margin-top: 3rem; }
+.mt-16 { margin-top: 4rem; }
+.mr-2 { margin-right: 0.5rem; }
+.ml-2 { margin-left: 0.5rem; }
+
+.p-1 { padding: 0.25rem; }
+.p-3 { padding: 0.75rem; }
+.p-4 { padding: 1rem; }
+.p-6 { padding: 1.5rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-8 { padding-left: 2rem; padding-right: 2rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+.py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+.pt-6 { padding-top: 1.5rem; }
+
+.w-4 { width: 1rem; }
+.w-12 { width: 3rem; }
+.w-16 { width: 4rem; }
+.w-full { width: 100%; }
+.h-4 { height: 1rem; }
+.h-12 { height: 3rem; }
+.h-16 { height: 4rem; }
+.h-20 { height: 5rem; }
+
+.flex { display: flex; }
+.grid { display: grid; }
+.hidden { display: none; }
+.block { display: block; }
+
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.space-x-1 > * + * { margin-left: 0.25rem; }
+.space-x-2 > * + * { margin-left: 0.5rem; }
+.space-x-3 > * + * { margin-left: 0.75rem; }
+.space-x-4 > * + * { margin-left: 1rem; }
+.space-x-6 > * + * { margin-left: 1.5rem; }
+.space-y-1 > * + * { margin-top: 0.25rem; }
+.space-y-2 > * + * { margin-top: 0.5rem; }
+.space-y-3 > * + * { margin-top: 0.75rem; }
+.space-y-4 > * + * { margin-top: 1rem; }
+.space-y-6 > * + * { margin-top: 1.5rem; }
+
+.gap-2 { gap: 0.5rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+
+.max-w-2xl { max-width: 42rem; }
+.max-w-7xl { max-width: 80rem; }
+
+.sticky { position: sticky; }
+.top-0 { top: 0; }
+.top-24 { top: 6rem; }
+.z-50 { z-index: 50; }
+
+.transition-all { transition: all 0.15s ease-in-out; }
+.transition-colors { transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out; }
+.duration-300 { transition-duration: 300ms; }
+
+.cursor-not-allowed { cursor: not-allowed; }
+
+.aspect-square { aspect-ratio: 1 / 1; }
+
+.overflow-hidden { overflow: hidden; }
+
+/* Custom CSS classes matching the React version */
+
+/* iOS-style touch targets */
+button, input, select, textarea {
+  min-height: 44px;
+}
+
+/* Touch-friendly focus styles */
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+/* Layout Classes */
+.max-w-7xl {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Page Management */
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+/* Header Styles */
+header {
+  background: white;
+  border-bottom: 1px solid hsl(0, 0%, 89.8%);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+/* Grid Layout */
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+/* Locker Grid */
+.locker-grid {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+}
+
+/* Floor Tabs */
+.floor-tab {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  border: none;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  color: hsl(0, 0%, 55%);
+}
+
+.floor-tab.active {
+  background: white;
+  color: hsl(212, 100%, 50%);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.floor-tab:hover:not(.active) {
+  background: hsl(0, 0%, 98%);
+}
+
+/* Locker Buttons */
+.locker-btn {
+  aspect-ratio: 1 / 1;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.locker-btn.available {
+  background: hsl(0, 0%, 96.1%);
+  color: hsl(0, 0%, 15%);
+}
+
+.locker-btn.available:hover {
+  background: hsl(212, 100%, 50%);
+  color: white;
+}
+
+.locker-btn.selected {
+  background: hsl(212, 100%, 50%);
+  color: white;
+}
+
+.locker-btn.occupied {
+  background: hsl(0, 84%, 95%);
+  color: hsl(0, 84%, 40%);
+  cursor: not-allowed;
+}
+
+/* Form Elements */
+input {
+  width: 100%;
+  background: hsl(0, 0%, 96.1%);
+  border: none;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+input:focus {
+  box-shadow: 0 0 0 2px hsl(212, 100%, 50%);
+}
+
+label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: hsl(0, 0%, 15%);
+  margin-bottom: 0.5rem;
+}
+
+/* Buttons */
+button {
+  border: none;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: 1rem;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: hsl(212, 100%, 50%);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: hsl(212, 100%, 45%);
+}
+
+.btn-secondary {
+  background: hsl(0, 0%, 96.1%);
+  color: hsl(0, 0%, 15%);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: hsl(0, 0%, 89.8%);
+}
+
+/* Duration and Payment Buttons */
+.duration-btn,
+.payment-btn {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: hsl(0, 0%, 96.1%);
+  color: hsl(0, 0%, 15%);
+  border: none;
+  cursor: pointer;
+}
+
+.duration-btn:hover,
+.payment-btn:hover {
+  background: hsl(212, 100%, 50%);
+  color: white;
+}
+
+.duration-btn.selected,
+.payment-btn.selected {
+  background: hsl(212, 100%, 50%);
+  color: white;
+}
+
+.payment-btn {
+  justify-content: flex-start;
+  gap: 0.75rem;
+}
+
+/* Modal Styles */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 100;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  max-width: 24rem;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.payment-content {
+  display: none;
+}
+
+.payment-content.active {
+  display: block;
+}
+
+.payment-step {
+  display: none;
+}
+
+.payment-step.active {
+  display: block;
+}
+
+/* Toast Notifications */
+.toast {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  background: white;
+  border: 1px solid hsl(0, 0%, 89.8%);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  max-width: 20rem;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+
+.toast.show {
+  transform: translateX(0);
+}
+
+.toast-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.toast-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0;
+  min-height: auto;
+  color: hsl(0, 0%, 55%);
+}
+
+#toast-title {
+  font-weight: 600;
+  color: hsl(0, 0%, 15%);
+  margin: 0;
+}
+
+#toast-description {
+  color: hsl(0, 0%, 45%);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* Animation Classes */
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Active Scale Effect */
+.active:scale-95 {
+  transform: scale(0.95);
+}
+
+/* Responsive Design */
+@media (min-width: 640px) {
+  .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+  .sm\:py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+  .sm\:h-20 { height: 5rem; }
+  .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+  .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+  .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+  .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+  .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+  .sm\:mb-6 { margin-bottom: 1.5rem; }
+  .sm\:mb-12 { margin-bottom: 3rem; }
+  .sm\:mb-16 { margin-bottom: 4rem; }
+  .sm\:gap-3 { gap: 0.75rem; }
+  .sm\:inline { display: inline; }
+  .sm\:p-6 { padding: 1.5rem; }
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .sm\:col-span-2 { grid-column: span 2 / span 2; }
+  .sm\:justify-start { justify-content: flex-start; }
+}
+
+@media (min-width: 768px) {
+  .md\:grid-cols-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+  .lg\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+  .lg\:grid { display: grid; }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lg\:grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .lg\:gap-8 { gap: 2rem; }
+  .lg\:col-span-1 { grid-column: span 1 / span 1; }
+  .lg\:col-span-3 { grid-column: span 3 / span 3; }
+  .lg\:space-y-0 > * + * { margin-top: 0; }
+  .lg\:order-1 { order: 1; }
+  .lg\:order-2 { order: 2; }
+}
+
+/* Prevent zoom on inputs on iOS */
+@supports (-webkit-touch-callout: none) {
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
+
+/* Order utilities */
+.order-1 { order: 1; }
+.order-2 { order: 2; }
+
+/* Flex wrap */
+.flex-wrap { flex-wrap: wrap; }
+
+/* Hover states */
+.hover\:bg-gray-50:hover { background-color: hsl(0, 0%, 98%); }
+.hover\:bg-blue-500:hover { background-color: hsl(212, 100%, 50%); }
+.hover\:bg-blue-600:hover { background-color: hsl(212, 100%, 45%); }
+.hover\:bg-green-600:hover { background-color: hsl(142, 71%, 40%); }
+.hover\:text-white:hover { color: white; }
+.hover\:text-blue-500:hover { color: hsl(212, 100%, 50%); }
+
+/* Disabled states */
+.disabled\:bg-gray-300:disabled { background-color: hsl(0, 0%, 83%); }
+.disabled\:text-gray-500:disabled { color: hsl(0, 0%, 55%); }
